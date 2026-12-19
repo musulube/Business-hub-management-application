@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="Business Hub — discover products and connect with local sellers.">
+  <title>Business Hub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">B</span><span>Business <b>Hub</b></span></a>
+  <div class="top-actions">
+    <button class="btn btn-light" id="loginBtn">Log in</button>
+    <button class="btn btn-primary" id="signupBtn">Join free</button>
+    <button class="avatar hidden" id="accountBtn" aria-label="Account">U</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR MARKETPLACE. YOUR COMMUNITY.</span>
+      <h1>Find it. Sell it.<br><em>Grow together.</em></h1>
+      <p>Discover products from independent sellers and help local businesses grow.</p>
+      <button class="btn btn-accent" id="heroSellBtn">Start selling <span>→</span></button>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-circle"></div><div class="art-card card-one">🛍️<small>Shop local</small></div>
+      <div class="art-card card-two">📦<small>Sell online</small></div><div class="art-card card-three">🤝<small>Grow together</small></div>
+    </div>
+  </section>
+
+  <section class="market-section" id="market">
+    <div class="section-heading">
+      <div><span class="eyebrow">THE MARKETPLACE</span><h2>Explore products</h2></div>
+      <span class="muted" id="resultCount"></span>
+    </div>
+    <div class="toolbar">
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products or sellers..."></label>
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All categories</option><option>Fashion</option><option>Electronics</option>
+        <option>Home & Living</option><option>Food & Drinks</option><option>Beauty</option>
+        <option>Agriculture</option><option>Services</option><option>Other</option>
+      </select>
+      <select id="sortFilter" aria-label="Sort products"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+    <div id="emptyState" class="empty hidden"><div>🧺</div><h3>No products found</h3><p>Try another search or category.</p></div>
+  </section>
+
+  <section class="seller-banner">
+    <div><span class="eyebrow">HAVE SOMETHING TO SELL?</span><h2>Put your business in front of more people.</h2><p>Create a seller account and list your first product.</p></div>
+    <button class="btn btn-dark" id="bannerSellBtn">Become a seller →</button>
+  </section>
+</main>
+
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">B</span><span>Business <b>Hub</b></span></a><span>© <span id="year"></span> Business Hub. Built for growing businesses.</span></footer>
+
+<div class="modal hidden" id="authModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="close" data-close="authModal" aria-label="Close">×</button>
+    <span class="eyebrow">WELCOME TO BUSINESS HUB</span><h2 id="authTitle">Create your account</h2>
+    <form id="authForm">
+      <label class="field" id="nameField">Full name<input id="authName" autocomplete="name" placeholder="Your name"></label>
+      <label class="field">Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label class="field">Password<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+      <label class="field" id="roleField">I want to
+        <select id="authRole"><option value="customer">Shop as a customer</option><option value="seller">Sell products</option></select>
+      </label>
+      <button class="btn btn-primary full" id="authSubmit" type="submit">Create account</button>
+    </form>
+    <p class="switch-auth" id="authSwitch">Already have an account? <button type="button" id="switchAuth">Log in</button></p>
+    <p class="form-note">By continuing, you agree to use Business Hub responsibly.</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="productModal" role="dialog" aria-modal="true">
+  <div class="modal-card wide">
+    <button class="close" data-close="productModal" aria-label="Close">×</button>
+    <span class="eyebrow">SELL ON BUSINESS HUB</span><h2 id="productModalTitle">Add a product</h2>
+    <form id="productForm">
+      <input id="productId" type="hidden">
+      <label class="field">Product name<input id="productName" required maxlength="80" placeholder="e.g. Handmade leather bag"></label>
+      <div class="form-row">
+        <label class="field">Price (UGX)<input id="productPrice" type="number" min="0" step="1" required placeholder="50000"></label>
+        <label class="field">Category<select id="productCategory"><option>Fashion</option><option>Electronics</option><option>Home & Living</option><option>Food & Drinks</option><option>Beauty</option><option>Agriculture</option><option>Services</option><option>Other</option></select></label>
+      </div>
+      <label class="field">Description<textarea id="productDescription" rows="3" maxlength="600" placeholder="Describe your product..."></textarea></label>
+      <label class="field">Product image URL (optional)<input id="productImage" type="url" placeholder="https://..."></label>
+      <label class="field">WhatsApp number<input id="productWhatsapp" inputmode="tel" placeholder="2567XXXXXXXX"></label>
+      <button class="btn btn-primary full" type="submit">Save product</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="accountModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="close" data-close="accountModal" aria-label="Close">×</button>
+    <span class="eyebrow">YOUR BUSINESS HUB</span><h2 id="accountName">My account</h2>
+    <p id="accountRole" class="muted"></p>
+    <div class="account-actions"><button class="btn btn-primary full" id="addProductBtn">＋ Add a product</button><button class="btn btn-light full" id="myProductsBtn">My products</button><button class="btn btn-light full hidden" id="adminBtn">Admin dashboard</button><button class="btn btn-light full" id="logoutBtn">Log out</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="adminModal" role="dialog" aria-modal="true">
+  <div class="modal-card wide"><button class="close" data-close="adminModal">×</button><span class="eyebrow">ADMINISTRATION</span><h2>Marketplace dashboard</h2><p class="muted">Admin tools for reviewing and removing marketplace listings.</p><div id="adminContent"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body></html>
